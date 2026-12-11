@@ -6,20 +6,24 @@ namespace Tyuiu.VekshinGF.Sprint5.Task0.V27.Lib
     {
         public string SaveToFileTextData(int x)
         {
-            double baseValue = x - 1;
-            double exponent = 3 * x + 1;
-            double result = Math.Pow(baseValue, exponent);
+            // Вычисление y = (x - 1)^(3x + 1)
+            double основание = x - 1;
+            double показатель = 3 * x + 1;
+            double result = Math.Pow(основание, показатель);
 
+            // Округление до 3 знаков после запятой
+            result = Math.Round(result, 3);
+
+            // Формирование пути через Path.Combine + Path.GetTempPath
             string directory = Path.GetTempPath();
             string fileName = "OutPutFileTask0.txt";
             string filePath = Path.Combine(directory, fileName);
 
-            // Используем инвариантную культуру (точка как разделитель)
-            string formatted = result.ToString("F3", CultureInfo.InvariantCulture);
+            
+            File.WriteAllText(filePath, result.ToString());
 
-            File.WriteAllText(filePath, formatted);
-
-            return formatted;
+            
+            return result.ToString();
         }
     }
 }
