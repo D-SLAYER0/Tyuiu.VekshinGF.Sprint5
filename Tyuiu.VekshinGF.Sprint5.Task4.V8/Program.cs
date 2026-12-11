@@ -38,4 +38,3 @@ namespace Tyuiu.VekshinGF.Sprint5.Task4.V8
             Console.ReadKey();
         }
     }
-}
