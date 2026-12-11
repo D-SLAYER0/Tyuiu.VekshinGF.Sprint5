@@ -4,5 +4,9 @@
     <Project Path="Tyuiu.VekshinGF.Sprint5.Task0.V27.Test/Tyuiu.VekshinGF.Sprint5.Task0.V27.Test.csproj" Id="9a2d9a35-1c71-44d5-8edf-54919b7d2641" />
     <Project Path="Tyuiu.VekshinGF.Sprint5.Task0.V27/Tyuiu.VekshinGF.Sprint5.Task0.V27.csproj" Id="8427ebaf-662c-4fc6-b123-005d2cc49da4" />
   </Folder>
-  <Folder Name="/Task1/" />
+  <Folder Name="/Task1/">
+    <Project Path="Tyuiu.VekshinGF.Sprint5.Task1.V29.Lib/Tyuiu.VekshinGF.Sprint5.Task1.V29.Lib.csproj" Id="c5a704f0-a66f-479e-9763-6ab09f917a2a" />
+    <Project Path="Tyuiu.VekshinGF.Sprint5.Task1.V29.Test/Tyuiu.VekshinGF.Sprint5.Task1.V29.Test.csproj" Id="384fcc8e-9266-4588-9945-df6878ced9d3" />
+    <Project Path="Tyuiu.VekshinGF.Sprint5.Task1.V29/Tyuiu.VekshinGF.Sprint5.Task1.V29.csproj" Id="5111d2b8-47f4-45ff-97d9-0c7aab145e15" />
+  </Folder>
 </Solution>

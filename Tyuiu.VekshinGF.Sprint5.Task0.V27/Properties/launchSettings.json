@@ -1,0 +1,11 @@
+{
+  "profiles": {
+    "Tyuiu.VekshinGF.Sprint5.Task0.V27": {
+      "commandName": "Project"
+    },
+    "WSL": {
+      "commandName": "WSL2",
+      "distributionName": ""
+    }
+  }
+}
