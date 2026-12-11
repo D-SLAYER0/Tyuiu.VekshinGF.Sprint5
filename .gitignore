@@ -1,0 +1,21 @@
+﻿# Visual Studio
+.vs/
+*.suo
+*.user
+*.cache
+*.vsidx
+*.db
+
+# Папки сборки
+bin/
+obj/
+
+# Результаты тестов
+TestResults/
+
+# NuGet
+packages/
+
+# Системные файлы
+Thumbs.db
+Desktop.ini
