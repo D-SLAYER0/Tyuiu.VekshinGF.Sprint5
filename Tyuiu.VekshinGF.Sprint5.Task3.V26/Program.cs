@@ -31,10 +31,17 @@ namespace Tyuiu.VekshinGF.Sprint5.Task3.V26
             Console.WriteLine("* РЕЗУЛЬТАТ:                                                              *");
             Console.WriteLine("***************************************************************************");
 
+            // Метод возвращает string (Base64), а не byte[]!
             string result = ds.SaveToFileTextData(x);
-            Console.WriteLine("F(" + x + ") = " + result);
+            Console.WriteLine("Результат (Base64): " + result);
 
-            Console.WriteLine("Результат сохранён в файл: " + Path.Combine(Path.GetTempPath(), "OutPutFileTask3.bin"));
+            // Для вывода числового значения — читаем из бинарного файла
+            string filePath = Path.Combine(Path.GetTempPath(), "OutPutFileTask3.bin");
+            byte[] fileBytes = File.ReadAllBytes(filePath);
+            double value = BitConverter.ToDouble(fileBytes, 0);
+            Console.WriteLine("F(" + x + ") = " + value);
+
+            Console.WriteLine("Результат сохранён в файл: " + filePath);
 
             Console.ReadLine();
         }

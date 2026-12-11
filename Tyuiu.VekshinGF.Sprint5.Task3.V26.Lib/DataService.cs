@@ -5,25 +5,25 @@ namespace Tyuiu.VekshinGF.Sprint5.Task3.V26.Lib
     {
         public string SaveToFileTextData(int x)
         {
-            // Вычисление F(x) = 0.7x³ + 1.52x²
+            // F(x) = 0.7x³ + 1.52x²
             double result = 0.7 * Math.Pow(x, 3) + 1.52 * Math.Pow(x, 2);
-
-            // Округление до 3 знаков после запятой
             result = Math.Round(result, 3);
 
-            // Формируем путь через Path.Combine + Path.GetTempPath
             string directory = Path.GetTempPath();
             string fileName = "OutPutFileTask3.bin";
             string filePath = Path.Combine(directory, fileName);
 
-            // Запись в бинарный файл через BinaryWriter
+            // double → массив байт
+            byte[] bytes = BitConverter.GetBytes(result);
+
+            // Запись в бинарный файл
             using (BinaryWriter writer = new BinaryWriter(File.Open(filePath, FileMode.Create)))
             {
-                writer.Write(result);
+                writer.Write(bytes);
             }
 
-            // Возвращаем строку для вывода на консоль
-            return result.ToString();
+            // Возвращаем Base64-строку массива байт
+            return Convert.ToBase64String(bytes);
         }
     }
 }
