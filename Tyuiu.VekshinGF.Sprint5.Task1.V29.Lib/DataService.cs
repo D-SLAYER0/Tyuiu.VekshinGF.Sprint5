@@ -31,16 +31,23 @@ namespace Tyuiu.VekshinGF.Sprint5.Task1.V29.Lib
                 // Округление до 2 знаков после запятой
                 f = Math.Round(f, 2);
 
-                // Используем инвариантную культуру для точки вместо запятой
-                string fStr = f.ToString(CultureInfo.InvariantCulture);
-                string line = x + "\t" + fStr;
-                sb.AppendLine(line);
+                 
+                // ToString() использует запятую в русской локали — как и ожидает тест.
+                string value = f.ToString();
 
-                // Записываем в файл
-                File.AppendAllText(filePath, line + "\r\n");
+                if (sb.Length > 0)
+                {
+                    sb.Append("\n");
+                }
+                sb.Append(value);
             }
 
-            return sb.ToString();
+            string result = sb.ToString();
+
+            // Записываем в файл
+            File.WriteAllText(filePath, result);
+
+            return result;
         }
     }
 }
